@@ -1,9 +1,18 @@
 {{- /* Anteprima per social, app di messaggistica e fediverso (Open Graph):
-     titolo, descrizione (l'inizio del testo), immagine e dati dell'articolo.
+     titolo, descrizione (l'inizio del testo, epigrafi escluse), immagine e dati dell'articolo.
      L'immagine è, nell'ordine: "image" nel front matter, la prima immagine del testo
      (anche l'anteprima di un video), altrimenti la testata del sito. */ -}}
 {{- $descr := site.Params.description -}}
-{{- if .IsPage }}{{ $descr = .Description | default (.Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 200) }}{{ end -}}
+{{- if .IsPage -}}
+  {{- /* l'incipit del testo, senza epigrafi, immagini con didascalia, richiami e note a piè di pagina */ -}}
+  {{- $testo := .Content
+        | replaceRE `(?s)<p class="?destra"?>.*?</p>` ""
+        | replaceRE `(?s)<figure.*?</figure>` ""
+        | replaceRE `(?s)<sup[^>]*>.*?</sup>` ""
+        | replaceRE `(?s)<div class="?footnotes"?.*$` ""
+        | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- $descr = .Description | default (truncate 200 $testo) | default site.Params.description -}}
+{{- end -}}
 {{- $img := "" -}}
 {{- with .Params.image }}{{ $img = . }}{{ end -}}
 {{- if and (not $img) .IsPage -}}
