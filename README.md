@@ -271,7 +271,7 @@ Copia l'immagine in `static/images/` (nome in minuscolo, senza spazi) e richiama
 Con didascalia, usa lo shortcode `figure`. La didascalia si scrive in Markdown e i link esterni si aprono in una nuova scheda come nel resto del testo:
 
 ```
-{{< figure src="/images/foto.jpg" link="/images/foto.jpg" alt="Descrizione"
+{{< figure src="/images/foto.jpg" link="/images/foto.jpg" 
     caption="Foto di [Mario Rossi](https://esempio.it), *2016*" >}}
 ```
 
