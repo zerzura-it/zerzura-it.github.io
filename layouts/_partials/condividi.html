@@ -40,14 +40,22 @@
     const campo = modulo.querySelector('input');
     const avvisa = (testo) => { esito.textContent = testo; setTimeout(() => { esito.textContent = ''; }, 4000); };
 
-    // Condividi: menu di sistema se c'è, altrimenti copia il link
+    // Copia il link negli appunti; se non si può, lo mostra da copiare a mano
+    const copia = async () => {
+      try { await navigator.clipboard.writeText(dati.url); avvisa('Link copiato negli appunti'); }
+      catch (e) { avvisa(dati.url); }
+    };
+
+    // Condividi: menu di sistema se c'è, altrimenti copia il link.
+    // Firefox per Android a volte non "chiude" la condivisione precedente e rifiuta
+    // le successive (InvalidStateError) finché non si ricarica la pagina:
+    // in quel caso, e per ogni altro errore, si ripiega sulla copia del link.
     box.querySelector('.condividi-pulsante').addEventListener('click', async () => {
+      if (!navigator.share) { copia(); return; }
       try {
-        if (navigator.share) { await navigator.share(dati); return; }
-        await navigator.clipboard.writeText(dati.url);
-        avvisa('Link copiato');
+        await navigator.share(dati);
       } catch (err) {
-        if (err.name !== 'AbortError') avvisa(dati.url);
+        if (err.name !== 'AbortError') copia();   // AbortError: l'utente ha chiuso il menu
       }
     });
 
