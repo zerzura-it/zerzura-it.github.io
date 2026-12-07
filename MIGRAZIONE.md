@@ -105,6 +105,21 @@ Ordine seguito, che evita interruzioni:
 
 Per controllare il DNS: `nslookup www.zerzura.it` deve rispondere `zerzura-it.github.io`.
 
+### Stato finale del DNS (Register.it, dicembre 2026)
+
+| Nome | Tipo | Valore |
+|---|---|---|
+| `www` | CNAME | `zerzura-it.github.io.` |
+| `@` | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `@` | AAAA | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+| `_github-pages-challenge-zerzura-it` | TXT | codice di verifica del dominio per l'organizzazione GitHub |
+| MX, `pop`, `autoconfig`, `_autodiscover` | | posta di Register.it, non toccati |
+
+- I record **AAAA** (IPv6, aggiunti l'8 dicembre 2026) vanno solo su `@`: `www` riceve già gli indirizzi IPv6 tramite il CNAME, e un nome con un CNAME non può avere altri record.
+- Il CNAME di verifica di Blogger non c'è più.
+- Register.it mostra l'avviso "l'indirizzo principale del dominio non punta allo stesso indirizzo IP del record WWW": il suo controllo non segue il CNAME. La configurazione è quella raccomandata da GitHub e l'avviso si ignora.
+- Verifica, con un DNS pubblico per evitare risposte in cache: `nslookup -type=AAAA zerzura.it 8.8.8.8` (quattro indirizzi `2606:50c0:…`) e `nslookup zerzura.it 8.8.8.8`. Dopo una modifica al DNS, in *Settings → Pages* GitHub mostra per qualche minuto "DNS Check in Progress" prima di tornare verde.
+
 ## Da ricordare per altri blog
 
 - Esportare con Google Takeout (Blogger) invece del backup XML dal pannello: contiene anche gli album con le immagini.
