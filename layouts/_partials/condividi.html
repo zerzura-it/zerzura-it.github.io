@@ -33,7 +33,8 @@
 <script>
   (() => {
     const box = document.currentScript.previousElementSibling;
-    const dati = { title: box.dataset.titolo, url: box.dataset.url };
+    // "text" serve alle app (come Fedilab) che usano solo il testo condiviso: titolo + link
+    const dati = { title: box.dataset.titolo, text: box.dataset.titolo, url: box.dataset.url };
     const esito = box.querySelector('.condividi-esito');
     const modulo = box.querySelector('.condividi-istanza');
     const campo = modulo.querySelector('input');
