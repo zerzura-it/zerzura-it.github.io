@@ -131,6 +131,8 @@ Secondo paragrafo.
 
 **Bozze.** `draft: true` nel front matter tiene il post nascosto; si vede solo con `hugo server -D`. Toglilo per pubblicarlo.
 
+**Anteprima per la condivisione.** Facoltativi: `description` (l'incipit mostrato quando il post viene condiviso) e `image` (l'immagine dell'anteprima). Vedi *Condivisione*.
+
 **Autore.** Non serve indicarlo e non viene mostrato. Solo se un post ha un `author` diverso da quello di `hugo.toml` (per esempio un post scritto da un ospite), in fondo compare "Scritto da Nome".
 
 **Data ed etichette** compaiono sopra il titolo, in maiuscoletto ("MARTEDÌ 15 NOVEMBRE 2016 · NUVOLE"); le etichette sono cliccabili. La data si scrive senza fuso orario, come nell'esempio.
@@ -345,9 +347,27 @@ I colori e i caratteri sono definiti all'inizio di `assets/css/stile.css`.
 
 Sotto ogni post (nella sua pagina, in home e nelle pagine delle etichette) c'è il blocco **Condividi · Fediverso · Email**, in `layouts/_partials/condividi.html`, senza script né pulsanti di servizi esterni:
 
-- **Condividi** apre sul telefono il menu di condivisione del sistema (Signal, posta, Mastodon…); sul computer copia il link del post.
+- **Condividi** apre sul telefono il menu di condivisione del sistema (Signal, posta, Fedilab…) passando titolo e link; sul computer copia il link del post. Se il browser rifiuta la condivisione, il link viene copiato negli appunti ("Link copiato negli appunti"). Succede con **Firefox per Android**, che dopo la prima condivisione rifiuta le successive finché non si ricarica la pagina; in alternativa si può usare il *Condividi* del menu di Firefox.
 - **Fediverso** chiede l'istanza del visitatore (es. `mastodon.uno`), la ricorda solo nel suo browser e apre la pagina di condivisione di quell'istanza (Mastodon e server compatibili).
 - **Email** apre il programma di posta con titolo e link.
+
+### Anteprime (titolo, incipit, immagine)
+
+Titolo, incipit e immagine che compaiono quando un link al sito viene condiviso (Mastodon e fediverso, Signal, app di messaggistica, social) non li manda il pulsante: li legge l'app o il server di destinazione dai tag **Open Graph** nell'intestazione della pagina, generati da `layouts/_partials/meta-social.html`:
+
+- **titolo**: quello del post;
+- **descrizione**: l'inizio del testo, circa 200 caratteri, **senza** epigrafi, didascalie delle immagini e note;
+- **immagine**: la prima immagine del post (anche l'anteprima di un video); se non ce ne sono, la testata del sito;
+- inoltre nome del sito, lingua, data di pubblicazione ed etichette.
+
+Per sceglierli a mano in un post, nel front matter:
+
+```
+description: "Il testo da mostrare nell'anteprima"
+image: /images/nome-immagine.jpg
+```
+
+Le anteprime vengono memorizzate da chi le genera: un link già condiviso prima di una modifica può mostrare la versione vecchia per un po'. Per provare, usa un post mai condiviso e aspetta una decina di minuti dopo la pubblicazione.
 
 ## Icona del sito
 
