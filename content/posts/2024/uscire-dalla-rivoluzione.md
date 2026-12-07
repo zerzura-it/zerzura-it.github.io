@@ -11,7 +11,7 @@ che ti ha voluta contro il potere
 Pier Paolo Pasolini  
 {.destra}
 
-In tante occasioni, ricordando il ‘68, Viene citata spesso la poesia "Il PCI ai giovani!", nella quale Pasolini parla di Valle Giulia e contrappone i poliziotti ai giovani manifestanti. Quasi  mai viene ricordata “[Oh generazione sfortunata](https://www.culturacattolica.it/attualit%C3%A0/in-rilievo/ultime-news/t46175/p-p-pasolini-oh-generazione-sfortunata)”.
+In tante occasioni, ricordando il ‘68, viene citata spesso la poesia "Il PCI ai giovani!", nella quale Pasolini parla di Valle Giulia e contrappone i poliziotti ai giovani manifestanti. Quasi  mai viene ricordata “[Oh generazione sfortunata](https://www.culturacattolica.it/attualit%C3%A0/in-rilievo/ultime-news/t46175/p-p-pasolini-oh-generazione-sfortunata)”.
 
 Leggendola attentamente si può intuire il perché. Non è sopportabile, a quella generazione, la dolce pietà del poeta che mette a nudo l'enigma dei loro cuori. Come dice l’Ombra di Sofocle in Affabulazione: "a ognuno è dato di risolvere un solo enigma nella vita".
 
@@ -35,7 +35,7 @@ E in fondo l'annuncio del Regno dei Cieli, il singolo comandamento dell'amore di
 
 Ora però il cristianesimo realizzandosi come la religione dell’uscita dalla religione ha prodotto continue rivoluzioni, proprio perché nel negare l’organizzazione gerarchica l’ha poi sempre riprodotta. Basti pensare all’esempio di Francesco che lottò invano perché non si desse la Regola in suo nome.
 
-Per contro un’organizzazione in cui tutti si impegnano a servire, nessuno a comandare, è l’unica che si addice alla Chiesa di Cristo, perché è un tipo di struttura che impedisce alla radice l’insorgenza di ogni forma di potere. E sarebbe la rivoluzione dell’uscita dalla rivoluzione.
+Per contro un’organizzazione in cui tutti si impegnano a servire, nessuno a comandare, è l’unica che si addice alla Chiesa di Cristo, perché è un tipo di struttura che impedisce alla radice l’insorgenza di ogni forma di potere. Sarebbe la rivoluzione dell’uscita dalla rivoluzione.
 
 E non è forse allora questo l’appello che potrebbe veramente liberare l'umanità dalle guerre, dalle oppressioni e dalle rivoluzioni, che da millenni si ripetono incessantemente, come in un supplizio di Sisifo?
 
